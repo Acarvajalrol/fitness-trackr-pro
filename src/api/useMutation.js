@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useApi } from "./ApiContext";
+// import { useNavigate } from "react-router";
 
 /**
  * Returns a function to mutate some data via the API, as well as some state
@@ -11,6 +12,7 @@ export default function useMutation(method, resource, tagsToInvalidate) {
   const [data, setData] = useState();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  // const navigate = useNavigate();
 
   const mutate = async (body) => {
     setLoading(true);
@@ -22,6 +24,7 @@ export default function useMutation(method, resource, tagsToInvalidate) {
       });
       setData(result);
       invalidateTags(tagsToInvalidate);
+      // navigate("../");
     } catch (e) {
       console.error(e);
       setError(e.message);
